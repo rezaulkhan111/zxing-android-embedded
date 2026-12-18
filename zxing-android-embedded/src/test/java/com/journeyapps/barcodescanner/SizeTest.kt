@@ -1,67 +1,65 @@
-package com.journeyapps.barcodescanner;
+package com.journeyapps.barcodescanner
 
-import org.junit.Test;
-
-import static org.junit.Assert.*;
+import org.junit.Assert
+import org.junit.Test
 
 /**
- *
+ * 
  */
-public class SizeTest {
-
+class SizeTest {
     @Test
-    public void testScale() {
-        Size a = new Size(12, 9);
-        Size scaled = a.scale(2, 3);
+    fun testScale() {
+        val a = Size(12, 9)
+        val scaled = a.scale(2, 3)
 
-        assertEquals(8, scaled.width);
-        assertEquals(6, scaled.height);
+        Assert.assertEquals(8, scaled.width.toLong())
+        Assert.assertEquals(6, scaled.height.toLong())
 
-        assertEquals(12, a.width);
-        assertEquals(9, a.height);
+        Assert.assertEquals(12, a.width.toLong())
+        Assert.assertEquals(9, a.height.toLong())
     }
 
     @Test
-    public void testFitsIn() {
-        Size a = new Size(12, 9);
-        assertTrue(a.fitsIn(a));
-        assertTrue(a.fitsIn(new Size(13, 10)));
-        assertTrue(a.fitsIn(new Size(13, 9)));
-        assertTrue(a.fitsIn(new Size(12, 10)));
-        assertFalse(a.fitsIn(new Size(120, 8)));
-        assertFalse(a.fitsIn(new Size(11, 900)));
+    fun testFitsIn() {
+        val a = Size(12, 9)
+        Assert.assertTrue(a.fitsIn(a))
+        Assert.assertTrue(a.fitsIn(Size(13, 10)))
+        Assert.assertTrue(a.fitsIn(Size(13, 9)))
+        Assert.assertTrue(a.fitsIn(Size(12, 10)))
+        Assert.assertFalse(a.fitsIn(Size(120, 8)))
+        Assert.assertFalse(a.fitsIn(Size(11, 900)))
     }
 
     @Test
-    public void testCompare() {
-        Size a = new Size(12, 9);
-        assertEquals(0, a.compareTo(new Size(12, 9)));
-        assertEquals(0, a.compareTo(new Size(9, 12)));
-        assertEquals(-1, a.compareTo(new Size(10, 11)));
-        assertEquals(1, a.compareTo(new Size(10, 10)));
+    fun testCompare() {
+        val a = Size(12, 9)
+        Assert.assertEquals(0, a.compareTo(Size(12, 9)).toLong())
+        Assert.assertEquals(0, a.compareTo(Size(9, 12)).toLong())
+        Assert.assertEquals(-1, a.compareTo(Size(10, 11)).toLong())
+        Assert.assertEquals(1, a.compareTo(Size(10, 10)).toLong())
     }
 
     @Test
-    public void testRotate() {
-        Size a = new Size(12, 9);
-        assertEquals(new Size(9, 12), a.rotate());
+    fun testRotate() {
+        val a = Size(12, 9)
+        Assert.assertEquals(Size(9, 12), a.rotate())
     }
 
     @Test
-    public void testScaleCrop() {
-        Size a = new Size(12, 9);
-        assertEquals(new Size(120, 90), a.scaleCrop(new Size(120, 90)));
-        assertEquals(new Size(120, 90), a.scaleCrop(new Size(120, 80)));
-        assertEquals(new Size(120, 90), a.scaleCrop(new Size(110, 90)));
-        assertEquals(new Size(110, 82), a.scaleCrop(new Size(110, 0)));
+    fun testScaleCrop() {
+        val a = Size(12, 9)
+        Assert.assertEquals(Size(120, 90), a.scaleCrop(Size(120, 90)))
+        Assert.assertEquals(Size(120, 90), a.scaleCrop(Size(120, 80)))
+        Assert.assertEquals(Size(120, 90), a.scaleCrop(Size(110, 90)))
+        Assert.assertEquals(Size(110, 82), a.scaleCrop(Size(110, 0)))
     }
 
     @Test
-    public void testScaleFit() {
-        Size a = new Size(12, 9);
-        assertEquals(new Size(120, 90), a.scaleFit(new Size(120, 90)));
-        assertEquals(new Size(120, 90), a.scaleFit(new Size(120, 100)));
-        assertEquals(new Size(120, 90), a.scaleFit(new Size(130, 90)));
-        assertEquals(new Size(0, 0), a.scaleFit(new Size(110, 0)));
+    fun testScaleFit() {
+        val a = Size(12, 9)
+        Assert.assertEquals(Size(120, 90), a.scaleFit(Size(120, 90)))
+        Assert.assertEquals(Size(120, 90), a.scaleFit(Size(120, 100)))
+        Assert.assertEquals(Size(120, 90), a.scaleFit(Size(130, 90)))
+        Assert.assertEquals(Size(0, 0), a.scaleFit(Size(110, 0)))
     }
 }
