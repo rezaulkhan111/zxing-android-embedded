@@ -1,13 +1,12 @@
-package example.zxing;
+package example.zxing
 
-import androidx.multidex.MultiDexApplication;
+import androidx.multidex.MultiDexApplication
 
 /**
- *
+ * 
  */
-public class SampleApplication extends MultiDexApplication {
-    @Override
-    public void onCreate() {
-        super.onCreate();
+class SampleApplication : MultiDexApplication() {
+    override fun onCreate() {
+        super.onCreate()
     }
 }

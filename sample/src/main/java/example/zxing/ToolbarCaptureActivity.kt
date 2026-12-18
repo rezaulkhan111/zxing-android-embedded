@@ -1,69 +1,61 @@
-package example.zxing;
+package example.zxing
 
-import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import android.view.KeyEvent;
-
-import com.journeyapps.barcodescanner.CaptureManager;
-import com.journeyapps.barcodescanner.DecoratedBarcodeView;
+import android.os.Bundle
+import android.view.KeyEvent
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import com.journeyapps.barcodescanner.CaptureManager
+import com.journeyapps.barcodescanner.DecoratedBarcodeView
 
 /**
  * Sample Activity extending from ActionBarActivity to display a Toolbar.
  */
-public class ToolbarCaptureActivity extends AppCompatActivity {
-    private CaptureManager capture;
-    private DecoratedBarcodeView barcodeScannerView;
+class ToolbarCaptureActivity : AppCompatActivity() {
+    private var capture: CaptureManager? = null
+    private var barcodeScannerView: DecoratedBarcodeView? = null
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.capture_appcompat);
-        Toolbar toolbar = findViewById(R.id.my_awesome_toolbar);
-        toolbar.setTitle("Scan Barcode");
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        setContentView(R.layout.capture_appcompat)
+        val toolbar = findViewById<Toolbar>(R.id.my_awesome_toolbar)
+        toolbar.setTitle("Scan Barcode")
+        setSupportActionBar(toolbar)
+        getSupportActionBar()!!.setDisplayHomeAsUpEnabled(true)
 
-        barcodeScannerView = findViewById(R.id.zxing_barcode_scanner);
+        barcodeScannerView = findViewById<DecoratedBarcodeView>(R.id.zxing_barcode_scanner)
 
-        capture = new CaptureManager(this, barcodeScannerView);
-        capture.initializeFromIntent(getIntent(), savedInstanceState);
-        capture.decode();
+        capture = CaptureManager(this, barcodeScannerView!!)
+        capture!!.initializeFromIntent(getIntent(), savedInstanceState)
+        capture!!.decode()
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        capture.onResume();
+    override fun onResume() {
+        super.onResume()
+        capture!!.onResume()
     }
 
-    @Override
-    protected void onPause() {
-        super.onPause();
-        capture.onPause();
+    override fun onPause() {
+        super.onPause()
+        capture!!.onPause()
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        capture.onDestroy();
+    override fun onDestroy() {
+        super.onDestroy()
+        capture!!.onDestroy()
     }
 
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        capture.onSaveInstanceState(outState);
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        capture!!.onSaveInstanceState(outState)
     }
 
-    @Override
-    public boolean onSupportNavigateUp() {
-        onBackPressed();
-        return true;
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressed()
+        return true
     }
 
-    @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        return barcodeScannerView.onKeyDown(keyCode, event) || super.onKeyDown(keyCode, event);
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        return barcodeScannerView!!.onKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
     }
 }
