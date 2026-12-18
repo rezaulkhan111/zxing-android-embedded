@@ -17,7 +17,7 @@ open class CaptureActivity : AppCompatActivity(), BSCallBack {
     private var capture: CaptureManager? = null
     private var barcodeScannerView: DecoratedBarcodeView? = null
 
-    private var mCustomDataModel: CustomDataModel? = null
+    private var mCustomDataModel: CustomDataModel = CustomDataModel()
 
     private var ivOrderProduct: ImageView? = null
     private var tvOrderProductName: TextView? = null
@@ -71,10 +71,10 @@ open class CaptureActivity : AppCompatActivity(), BSCallBack {
     }
 
     private fun initUiFunction() {
-        tvToolbarTitle!!.text = mCustomDataModel!!.toolbarTitle
-        ivOrderProduct!!.setImageBitmap(mCustomDataModel!!.productImage)
-        tvOrderProductName!!.text = mCustomDataModel!!.productName
-        tvOrderProductWeight!!.text = mCustomDataModel!!.productQuantity
+        tvToolbarTitle!!.text = mCustomDataModel.toolbarTitle
+        ivOrderProduct!!.setImageBitmap(mCustomDataModel.productImage)
+        tvOrderProductName!!.text = mCustomDataModel.productName
+        tvOrderProductWeight!!.text = mCustomDataModel.productQuantity
     }
 
     private fun bottomSheetOpenClose(bottomSheetObj: BottomSheetDialogFragment) {
