@@ -49,7 +49,7 @@ class CameraInstance {
         private set
     private var mainHandler: Handler? = null
 
-    private var cameraSettings = CameraSettings()
+    var cameraSettings = CameraSettings()
 
     /**
      * Construct a new CameraInstance.
