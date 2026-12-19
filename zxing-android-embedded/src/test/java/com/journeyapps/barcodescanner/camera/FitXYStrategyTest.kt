@@ -28,7 +28,7 @@ class FitXYStrategyTest {
             s(120, 20),
             s(0, 0)
         )
-        val ordered: MutableList<Size?> = strategy.getBestPreviewOrder(sizes, s(120, 90))
+        val ordered: List<Size?> = strategy.getBestPreviewOrder(sizes, s(120, 90))
         val expected = Arrays.asList<Size?>(
             s(120, 90),
             s(110, 80),

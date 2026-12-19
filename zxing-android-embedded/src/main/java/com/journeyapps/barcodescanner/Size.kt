@@ -3,7 +3,7 @@ package com.journeyapps.barcodescanner
 /**
  *
  */
-class Size(@JvmField val width: Int, @JvmField val height: Int) : Comparable<Size> {
+class Size(@JvmField val width: Int = 0, @JvmField val height: Int = 0) : Comparable<Size> {
     /**
      * Swap width and height.
      *
@@ -31,13 +31,17 @@ class Size(@JvmField val width: Int, @JvmField val height: Int) : Comparable<Siz
      * @param into the parent to fit into
      * @return the scaled size
      */
-    fun scaleFit(into: Size): Size {
-        return if (width * into.height >= into.width * height) {
+    fun scaleFit(into: Size?): Size {
+        return if (into != null && width * into.height >= into.width * height) {
             // match width
             Size(into.width, height * into.width / width)
         } else {
             // match height
-            Size(width * into.height / height, into.height)
+            if (into != null) {
+                Size(width * into.height / height, into.height)
+            } else {
+                Size(width / height, 0)
+            }
         }
     }
 

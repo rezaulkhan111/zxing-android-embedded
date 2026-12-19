@@ -20,7 +20,7 @@ abstract class PreviewScalingStrategy {
      * @param desired The desired viewfinder size, in the same orientation
      * @return the best preview size, never null
      */
-    open fun getBestPreviewSize(sizes: List<Size>, desired: Size): Size {
+    open fun getBestPreviewSize(sizes: List<Size>, desired: Size?): Size {
         // Sample of supported preview sizes:
         // http://www.kirill.org/ar/ar.php
 
@@ -48,7 +48,7 @@ abstract class PreviewScalingStrategy {
      * @param desired The desired viewfinder size, in the same orientation
      * @return an ordered list, best preview first
      */
-    fun getBestPreviewOrder(sizes: List<Size>, desired: Size): List<Size> {
+    fun getBestPreviewOrder(sizes: List<Size>, desired: Size?): List<Size> {
         if (desired == null) {
             return sizes
         }

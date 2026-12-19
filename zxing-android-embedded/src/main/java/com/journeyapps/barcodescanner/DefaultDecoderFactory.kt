@@ -33,12 +33,14 @@ class DefaultDecoderFactory : DecoderFactory {
         this.scanType = scanType
     }
 
-    override fun createDecoder(baseHints: Map<DecodeHintType, *>): Decoder? {
-        val hints: MutableMap<DecodeHintType, Any?> = EnumMap(
+    override fun createDecoder(baseHints: Map<DecodeHintType?, *>?): Decoder? {
+        val hints: MutableMap<DecodeHintType?, Any?> = EnumMap(
             DecodeHintType::class.java
         )
 
-        hints.putAll(baseHints)
+        if (baseHints != null) {
+            hints.putAll(baseHints)
+        }
 
         if (this.hints != null) {
             hints.putAll(this.hints!!)

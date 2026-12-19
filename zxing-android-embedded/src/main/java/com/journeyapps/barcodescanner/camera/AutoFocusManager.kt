@@ -53,7 +53,7 @@ class AutoFocusManager(private val camera: Camera, settings: CameraSettings) {
         this.handler = Handler(focusHandlerCallback)
         val currentFocusMode = camera.parameters.focusMode
         useAutoFocus =
-            settings.isAutoFocusEnabled && FOCUS_MODES_CALLING_AF.contains(currentFocusMode)
+            settings.isAutoFocusEnabled() && FOCUS_MODES_CALLING_AF.contains(currentFocusMode)
         Log.i(
             TAG,
             "Current focus mode '$currentFocusMode'; use auto focus? $useAutoFocus"

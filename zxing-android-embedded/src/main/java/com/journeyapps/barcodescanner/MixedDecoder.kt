@@ -28,7 +28,7 @@ class MixedDecoder
      * @param source the image source
      * @return a BinaryBitmap
      */
-    override fun toBitmap(source: LuminanceSource): BinaryBitmap? {
+    override fun toBitmap(source: LuminanceSource): BinaryBitmap {
         if (isInverted) {
             isInverted = false
             return BinaryBitmap(HybridBinarizer(source.invert()))

@@ -1,6 +1,7 @@
 package com.journeyapps.barcodescanner.camera
 
 import com.journeyapps.barcodescanner.Size
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.Arrays
 

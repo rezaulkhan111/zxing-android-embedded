@@ -166,11 +166,11 @@ class BarcodeView : CameraPreview {
     private fun startDecoderThread() {
         stopDecoderThread() // To be safe
 
-        if (decodeMode != DecodeMode.NONE && isPreviewActive) {
+        if (cameraInstance!=null && decodeMode != DecodeMode.NONE && isPreviewActive) {
             // We only start the thread if both:
             // 1. decoding was requested
             // 2. the preview is active
-            decoderThread = DecoderThread(cameraInstance, createDecoder()!!, resultHandler)
+            decoderThread = DecoderThread(cameraInstance!!, createDecoder()!!, resultHandler)
             decoderThread!!.cropRect = previewFramingRect
             decoderThread!!.start()
         }

@@ -40,7 +40,7 @@ open class CaptureActivity : AppCompatActivity(), BSCallBack {
 
         val mExtra = intent.extras
         if (mExtra != null) {
-            customDataValue = mExtra.getString(Util.dataTransfer_Key)
+            customDataValue = Util.dataTransfer_Key
 
             if (customDataValue != null && customDataValue !== "") {
                 mCustomDataModel = Gson().fromJson(customDataValue, CustomDataModel::class.java)

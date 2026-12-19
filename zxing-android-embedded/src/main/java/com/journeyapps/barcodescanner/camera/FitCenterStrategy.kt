@@ -33,7 +33,7 @@ class FitCenterStrategy : PreviewScalingStrategy() {
         // Treat downscaling as slightly better than upscaling
         val scaleScore = if (scaleRatio > 1.0f) {
             // Upscaling
-            (1.0f / scaleRatio).pow(1.1) as Float
+            (1.0f / scaleRatio).pow(1.1f) as Float
         } else {
             // Downscaling
             scaleRatio

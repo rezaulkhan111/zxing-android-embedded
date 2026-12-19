@@ -34,8 +34,6 @@ import kotlin.collections.iterator
  * @author Brad Drehmer
  * @author gcstang
  */
-@Suppress("unused")
-@Deprecated("Use ScanOptions and ScanContract instead.")
 class IntentIntegrator(private val activity: Activity?) {
     private var fragment: Fragment? = null
     private var supportFragment: androidx.fragment.app.Fragment? = null
@@ -177,8 +175,8 @@ class IntentIntegrator(private val activity: Activity?) {
      * @param desiredBarcodeFormats names of `BarcodeFormat`s to scan for
      * @return this
      */
-    fun setDesiredBarcodeFormats(vararg desiredBarcodeFormats: String?): IntentIntegrator {
-        this.desiredBarcodeFormats = Arrays.asList(*desiredBarcodeFormats)
+    fun setDesiredBarcodeFormats(vararg desiredBarcodeFormats: String): IntentIntegrator {
+        this.desiredBarcodeFormats = listOf(*desiredBarcodeFormats)
         return this
     }
 
@@ -332,8 +330,17 @@ class IntentIntegrator(private val activity: Activity?) {
 
         val PRODUCT_CODE_TYPES: Collection<String> = list(UPC_A, UPC_E, EAN_8, EAN_13, RSS_14)
         val ONE_D_CODE_TYPES: Collection<String> = list(
-            UPC_A, UPC_E, EAN_8, EAN_13, RSS_14, CODE_39, CODE_93, CODE_128,
-            ITF, RSS_14, RSS_EXPANDED
+            UPC_A,
+            UPC_E,
+            EAN_8,
+            EAN_13,
+            RSS_14,
+            CODE_39,
+            CODE_93,
+            CODE_128,
+            ITF,
+            RSS_14,
+            RSS_EXPANDED
         )
 
         val ALL_CODE_TYPES: Collection<String>? = null

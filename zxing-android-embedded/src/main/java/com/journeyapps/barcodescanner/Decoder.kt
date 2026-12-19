@@ -33,7 +33,7 @@ open class Decoder(protected val reader: Reader) : ResultPointCallback {
      * @param source the image source
      * @return a Result or null
      */
-    fun decode(source: LuminanceSource?): Result? {
+    fun decode(source: LuminanceSource): Result? {
         return decode(toBitmap(source))
     }
 
@@ -45,7 +45,7 @@ open class Decoder(protected val reader: Reader) : ResultPointCallback {
      * @param source the image source
      * @return a BinaryBitmap
      */
-    protected open fun toBitmap(source: LuminanceSource?): BinaryBitmap? {
+    protected open fun toBitmap(source: LuminanceSource): BinaryBitmap {
         return BinaryBitmap(HybridBinarizer(source))
     }
 

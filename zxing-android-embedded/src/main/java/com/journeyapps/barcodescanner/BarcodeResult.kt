@@ -8,6 +8,7 @@ import com.google.zxing.Result
 import com.google.zxing.ResultMetadataType
 import com.google.zxing.ResultPoint
 import java.util.Arrays
+import androidx.core.graphics.createBitmap
 
 
 /**
@@ -51,13 +52,13 @@ class BarcodeResult(
      * @param color Color of result points
      * @return [Bitmap] with result points on it, or plain bitmap, if no result points
      */
-    fun getBitmapWithResultPoints(color: Int): Bitmap? {
+    fun getBitmapWithResultPoints(color: Int): Bitmap {
         val bitmap = bitmap
         var barcode = bitmap
         val points = transformedResultPoints
 
-        if (!points.isEmpty() && bitmap != null) {
-            barcode = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+        if (!points.isEmpty()) {
+            barcode = createBitmap(bitmap.width, bitmap.height)
             val canvas = Canvas(barcode)
             canvas.drawBitmap(bitmap, 0f, 0f, null)
             val paint = Paint()

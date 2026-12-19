@@ -27,7 +27,7 @@ class LegacyPreviewScalingStrategy : PreviewScalingStrategy() {
      * @param desired The desired display size, in the same orientation
      * @return the best preview size, never null
      */
-    override fun getBestPreviewSize(sizes: List<Size>, desired: Size): Size {
+    override fun getBestPreviewSize(sizes: List<Size>, desired: Size?): Size {
         // Sample of supported preview sizes:
         // http://www.kirill.org/ar/ar.php
 

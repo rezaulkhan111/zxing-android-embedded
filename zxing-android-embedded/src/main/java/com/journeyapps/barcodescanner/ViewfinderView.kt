@@ -38,15 +38,17 @@ class ViewfinderView(context: Context?, attrs: AttributeSet?) :
     protected val paint: Paint =
         Paint(Paint.ANTI_ALIAS_FLAG)
     protected var resultBitmap: Bitmap? = null
-    protected var maskColor: Int
+    var maskColor: Int
     protected val resultColor: Int
     protected val laserColor: Int
     protected val resultPointColor: Int
-    protected var laserVisibility: Boolean
+    var laserVisibility: Boolean
     protected var scannerAlpha: Int
     protected var possibleResultPoints: MutableList<ResultPoint>
     protected var lastPossibleResultPoints: MutableList<ResultPoint>
-    protected var cameraPreview: CameraPreview? = null
+    @set:JvmName("setCameraPreviewDirect")
+    var cameraPreview: CameraPreview? = null
+        protected set
 
     // Cache the framingRect and previewSize, so that we can still draw it after the preview
     // stopped.
@@ -248,14 +250,6 @@ class ViewfinderView(context: Context?, attrs: AttributeSet?) :
      */
     fun addPossibleResultPoint(point: ResultPoint) {
         if (possibleResultPoints.size < MAX_RESULT_POINTS) possibleResultPoints.add(point)
-    }
-
-    fun setMaskColor(maskColor: Int) {
-        this.maskColor = maskColor
-    }
-
-    fun setLaserVisibility(visible: Boolean) {
-        this.laserVisibility = visible
     }
 
     companion object {

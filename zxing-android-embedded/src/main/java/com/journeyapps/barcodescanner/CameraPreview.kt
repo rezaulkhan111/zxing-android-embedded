@@ -254,7 +254,7 @@ open class CameraPreview : ViewGroup {
             } else if (message.what == R.id.zxing_camera_error) {
                 val error = message.obj as Exception
 
-                if (this.isActive) {
+                if (isActive) {
                     // This check prevents multiple errors from begin passed through.
                     pause()
                     fireState.cameraError(error)
@@ -434,7 +434,7 @@ open class CameraPreview : ViewGroup {
         val height = containerSize!!.height
 
         val scaledPreview = displayConfiguration!!.scalePreview(previewSize)
-        if (scaledPreview.width() <= 0 || scaledPreview.height() <= 0) {
+        if (scaledPreview != null && (scaledPreview.width() <= 0 || scaledPreview.height() <= 0)) {
             // Something is not ready yet - we can't start the preview.
             return
         }
@@ -515,7 +515,7 @@ open class CameraPreview : ViewGroup {
      */
     fun getPreviewScalingStrategy(): PreviewScalingStrategy {
         if (previewScalingStrategy != null) {
-            return previewScalingStrategy
+            return previewScalingStrategy!!
         }
 
         // If we are using SurfaceTexture, it is safe to use centerCrop.
@@ -596,7 +596,7 @@ open class CameraPreview : ViewGroup {
                     textureView!!.setTransform(transform)
                 }
 
-                startCameraPreview(CameraSurface(textureView!!.surfaceTexture))
+                startCameraPreview(CameraSurface(textureView!!.surfaceTexture!!))
             } else {
                 // Surface is not the correct size yet
             }

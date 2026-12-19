@@ -26,7 +26,7 @@ class CameraInstance {
      *
      * @return the surface om which the preview is displayed
      */
-    protected var surface: CameraSurface? = null
+    var surface: CameraSurface? = null
 
     /**
      * Returns the CameraManager used to control the camera.
@@ -49,7 +49,13 @@ class CameraInstance {
         private set
     private var mainHandler: Handler? = null
 
-    private var cameraSettings = CameraSettings()
+    var cameraSettings: CameraSettings = CameraSettings()
+        set(cameraSettings) {
+            if (!isOpen) {
+                field = cameraSettings
+                cameraManager.cameraSettings = cameraSettings
+            }
+        }
 
     /**
      * Construct a new CameraInstance.
@@ -58,10 +64,10 @@ class CameraInstance {
      *
      * @param context the Android Context
      */
-    constructor(context: Context?) {
+    constructor(context: Context) {
         validateMainThread()
 
-        this.cameraThread = CameraThread.getInstance()
+        this.cameraThread = CameraThread.instance
         this.cameraManager = CameraManager(context)
         cameraManager.cameraSettings = cameraSettings
         this.mainHandler = Handler()
@@ -82,24 +88,8 @@ class CameraInstance {
         this.readyHandler = readyHandler
     }
 
-    fun setSurfaceHolder(surfaceHolder: SurfaceHolder?) {
+    fun setSurfaceHolder(surfaceHolder: SurfaceHolder) {
         surface = CameraSurface(surfaceHolder)
-    }
-
-    fun getCameraSettings(): CameraSettings {
-        return cameraSettings
-    }
-
-    /**
-     * This only has an effect if the camera is not opened yet.
-     *
-     * @param cameraSettings the new camera settings
-     */
-    fun setCameraSettings(cameraSettings: CameraSettings) {
-        if (!isOpen) {
-            this.cameraSettings = cameraSettings
-            cameraManager.cameraSettings = cameraSettings
-        }
     }
 
     private val previewSize: Size?
@@ -108,7 +98,7 @@ class CameraInstance {
          *
          * @return preview size
          */
-        get() = cameraManager.previewSize
+        get() = cameraManager.getPreviewSize()
 
     val cameraRotation: Int
         /**
@@ -157,7 +147,7 @@ class CameraInstance {
     fun changeCameraParameters(callback: CameraParametersCallback?) {
         validateMainThread()
 
-        if (isOpen) {
+        if (isOpen && callback != null) {
             cameraThread!!.enqueue { cameraManager.changeCameraParameters(callback) }
         }
     }
@@ -178,8 +168,7 @@ class CameraInstance {
         mainHandler!!.post {
             if (!isOpen) {
                 Log.d(
-                    TAG,
-                    "Camera is closed, not requesting preview"
+                    TAG, "Camera is closed, not requesting preview"
                 )
                 return@post
             }
@@ -207,7 +196,7 @@ class CameraInstance {
                 Log.d(TAG, "Configuring camera")
                 cameraManager.configure()
                 if (readyHandler != null) {
-                    readyHandler!!.obtainMessage(R.id.zxing_prewiew_size_ready, this.previewSize)
+                    readyHandler!!.obtainMessage(R.id.zxing_prewiew_size_ready, previewSize)
                         .sendToTarget()
                 }
             } catch (e: Exception) {
@@ -220,8 +209,10 @@ class CameraInstance {
     private val previewStarter = Runnable {
         try {
             Log.d(TAG, "Starting preview")
-            cameraManager.setPreviewDisplay(surface)
-            cameraManager.startPreview()
+            if (surface != null) {
+                cameraManager.setPreviewDisplay(surface!!)
+                cameraManager.startPreview()
+            }
         } catch (e: Exception) {
             notifyError(e)
             Log.e(TAG, "Failed to start preview", e)
@@ -238,7 +229,7 @@ class CameraInstance {
                 Log.e(TAG, "Failed to close camera", e)
             }
 
-            this.isCameraClosed = true
+            isCameraClosed = true
 
             readyHandler!!.sendEmptyMessage(R.id.zxing_camera_closed)
 

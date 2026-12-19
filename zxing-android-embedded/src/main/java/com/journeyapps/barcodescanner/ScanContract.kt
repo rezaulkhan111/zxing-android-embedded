@@ -10,6 +10,10 @@ class ScanContract : ActivityResultContract<ScanOptions, ScanIntentResult>() {
     }
 
     override fun parseResult(resultCode: Int, intent: Intent?): ScanIntentResult {
-        return ScanIntentResult.parseActivityResult(resultCode, intent)
+        return if (intent != null) {
+            ScanIntentResult.parseActivityResult(resultCode, intent)
+        } else {
+            ScanIntentResult.parseActivityResult(resultCode, Intent())
+        }
     }
 }

@@ -56,7 +56,7 @@ class DisplayConfiguration {
      * @param isRotated true if the camera is rotated perpendicular to the current display orientation
      * @return the best preview size, never null
      */
-    fun getBestPreviewSize(sizes: List<Size?>?, isRotated: Boolean): Size {
+    fun getBestPreviewSize(sizes: List<Size>, isRotated: Boolean): Size {
         // Sample of supported preview sizes:
         // http://www.kirill.org/ar/ar.php
 
@@ -74,8 +74,12 @@ class DisplayConfiguration {
      * @param previewSize the size of the preview (camera), in current display orientation
      * @return a rect placing the preview
      */
-    fun scalePreview(previewSize: Size?): Rect {
-        return previewScalingStrategy.scalePreview(previewSize, viewfinderSize)
+    fun scalePreview(previewSize: Size?): Rect? {
+        if (previewSize == null && viewfinderSize == null) {
+            return null
+        }
+
+        return previewScalingStrategy.scalePreview(previewSize!!, viewfinderSize!!)
     }
 
     companion object {
