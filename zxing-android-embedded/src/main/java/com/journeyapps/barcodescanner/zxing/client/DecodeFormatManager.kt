@@ -24,50 +24,39 @@ import java.util.regex.Pattern
 object DecodeFormatManager {
     private val COMMA_PATTERN: Pattern = Pattern.compile(",")
 
-    var PRODUCT_FORMATS: Set<BarcodeFormat>? = null
-    var INDUSTRIAL_FORMATS: Set<BarcodeFormat>? = null
-    private var ONE_D_FORMATS: MutableSet<BarcodeFormat?>? = null
+    val PRODUCT_FORMATS = EnumSet.of(
+        BarcodeFormat.UPC_A,
+        BarcodeFormat.UPC_E,
+        BarcodeFormat.EAN_13,
+        BarcodeFormat.EAN_8,
+        BarcodeFormat.RSS_14,
+        BarcodeFormat.RSS_EXPANDED
+    )
+
+    val INDUSTRIAL_FORMATS = EnumSet.of(
+        BarcodeFormat.CODE_39,
+        BarcodeFormat.CODE_93,
+        BarcodeFormat.CODE_128,
+        BarcodeFormat.ITF,
+        BarcodeFormat.CODABAR
+    )
+    private var ONE_D_FORMATS: MutableSet<BarcodeFormat> = mutableSetOf<BarcodeFormat>()
     val QR_CODE_FORMATS: Set<BarcodeFormat> = EnumSet.of(BarcodeFormat.QR_CODE)
     val DATA_MATRIX_FORMATS: Set<BarcodeFormat> = EnumSet.of(BarcodeFormat.DATA_MATRIX)
     val AZTEC_FORMATS: Set<BarcodeFormat> = EnumSet.of(BarcodeFormat.AZTEC)
     val PDF417_FORMATS: Set<BarcodeFormat> = EnumSet.of(BarcodeFormat.PDF_417)
+    private var FORMATS_FOR_MODE: MutableMap<String, Set<BarcodeFormat>> = HashMap()
 
     init {
-        PRODUCT_FORMATS = EnumSet.of(
-            BarcodeFormat.UPC_A,
-            BarcodeFormat.UPC_E,
-            BarcodeFormat.EAN_13,
-            BarcodeFormat.EAN_8,
-            BarcodeFormat.RSS_14,
-            BarcodeFormat.RSS_EXPANDED
-        )
-        INDUSTRIAL_FORMATS = EnumSet.of(
-            BarcodeFormat.CODE_39,
-            BarcodeFormat.CODE_93,
-            BarcodeFormat.CODE_128,
-            BarcodeFormat.ITF,
-            BarcodeFormat.CODABAR
-        )
         ONE_D_FORMATS = EnumSet.copyOf(PRODUCT_FORMATS)
         ONE_D_FORMATS.addAll(INDUSTRIAL_FORMATS)
-    }
 
-    private var FORMATS_FOR_MODE: MutableMap<String, Set<BarcodeFormat>>? = null
-
-    init {
-        FORMATS_FOR_MODE = HashMap()
-        FORMATS_FOR_MODE[Intents.Scan.ONE_D_MODE] =
-            ONE_D_FORMATS
-        FORMATS_FOR_MODE[Intents.Scan.PRODUCT_MODE] =
-            PRODUCT_FORMATS
-        FORMATS_FOR_MODE[Intents.Scan.QR_CODE_MODE] =
-            QR_CODE_FORMATS
-        FORMATS_FOR_MODE[Intents.Scan.DATA_MATRIX_MODE] =
-            DATA_MATRIX_FORMATS
-        FORMATS_FOR_MODE[Intents.Scan.AZTEC_MODE] =
-            AZTEC_FORMATS
-        FORMATS_FOR_MODE[Intents.Scan.PDF417_MODE] =
-            PDF417_FORMATS
+        FORMATS_FOR_MODE[Intents.Scan.ONE_D_MODE] = ONE_D_FORMATS
+        FORMATS_FOR_MODE[Intents.Scan.PRODUCT_MODE] = PRODUCT_FORMATS
+        FORMATS_FOR_MODE[Intents.Scan.QR_CODE_MODE] = QR_CODE_FORMATS
+        FORMATS_FOR_MODE[Intents.Scan.DATA_MATRIX_MODE] = DATA_MATRIX_FORMATS
+        FORMATS_FOR_MODE[Intents.Scan.AZTEC_MODE] = AZTEC_FORMATS
+        FORMATS_FOR_MODE[Intents.Scan.PDF417_MODE] = PDF417_FORMATS
     }
 
     fun parseDecodeFormats(intent: Intent): Set<BarcodeFormat>? {
@@ -80,8 +69,7 @@ object DecodeFormatManager {
     }
 
     private fun parseDecodeFormats(
-        scanFormats: Iterable<String>?,
-        decodeMode: String?
+        scanFormats: Iterable<String>?, decodeMode: String?
     ): Set<BarcodeFormat>? {
         if (scanFormats != null) {
             val formats: MutableSet<BarcodeFormat> = EnumSet.noneOf(
@@ -96,8 +84,9 @@ object DecodeFormatManager {
                 // ignore it then
             }
         }
+
         if (decodeMode != null) {
-            return FORMATS_FOR_MODE!![decodeMode]
+            return FORMATS_FOR_MODE[decodeMode]
         }
         return null
     }

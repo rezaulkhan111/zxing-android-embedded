@@ -26,7 +26,7 @@ class ScanOptions {
         if (captureActivity == null) {
             captureActivity = defaultCaptureActivity
         }
-        return captureActivity
+        return captureActivity!!
     }
 
     /**

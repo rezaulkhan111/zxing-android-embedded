@@ -8,7 +8,7 @@ import android.os.HandlerThread
  *
  * Any access to Camera / CameraManager should happen on this thread, through CameraInstance.
  */
-internal class CameraThread private constructor() {
+class CameraThread private constructor() {
     private var handler: Handler? = null
     private var thread: HandlerThread? = null
 
@@ -24,7 +24,7 @@ internal class CameraThread private constructor() {
      *
      * @param runnable the task to enqueue
      */
-    protected fun enqueue(runnable: Runnable) {
+    fun enqueue(runnable: Runnable) {
         synchronized(LOCK) {
             checkRunning()
             handler!!.post(runnable)
@@ -71,7 +71,7 @@ internal class CameraThread private constructor() {
     /**
      * Call from camera thread
      */
-    protected fun decrementInstances() {
+    fun decrementInstances() {
         synchronized(LOCK) {
             openCount -= 1
             if (openCount == 0) {
@@ -85,7 +85,7 @@ internal class CameraThread private constructor() {
      *
      * @param runner The [Runnable] to be enqueued
      */
-    protected fun incrementAndEnqueue(runner: Runnable) {
+    fun incrementAndEnqueue(runner: Runnable) {
         synchronized(LOCK) {
             openCount += 1
             enqueue(runner)

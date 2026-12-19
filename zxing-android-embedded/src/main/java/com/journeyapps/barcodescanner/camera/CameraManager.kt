@@ -117,8 +117,11 @@ class CameraManager(private val context: Context) {
                     }
                     val format = camera.parameters.previewFormat
                     val source = SourceData(
-                        data, cameraResolution.width, cameraResolution.height, format,
-                        this.cameraRotation
+                        data,
+                        cameraResolution.width,
+                        cameraResolution.height,
+                        format,
+                        cameraRotation
                     )
 
                     if (cameraInfo!!.facing == CameraInfo.CAMERA_FACING_FRONT) {
@@ -183,7 +186,9 @@ class CameraManager(private val context: Context) {
 
     @Throws(IOException::class)
     fun setPreviewDisplay(surface: CameraSurface) {
-        surface.setPreview(camera)
+        if (camera != null) {
+            surface.setPreview(camera!!)
+        }
     }
 
     /**
@@ -198,8 +203,7 @@ class CameraManager(private val context: Context) {
             previewing = true
             autoFocusManager = AutoFocusManager(camera!!, cameraSettings)
             ambientLightManager = AmbientLightManager(
-                context, this,
-                cameraSettings
+                context, this, cameraSettings
             )
             ambientLightManager!!.start()
         }
@@ -300,11 +304,14 @@ class CameraManager(private val context: Context) {
             requestedPreviewSize = null
         } else {
             requestedPreviewSize = displayConfiguration!!.getBestPreviewSize(
-                previewSizes,
-                isCameraRotated
+                previewSizes, isCameraRotated
             )
 
-            parameters.setPreviewSize(requestedPreviewSize.width, requestedPreviewSize.height)
+            if (requestedPreviewSize != null) {
+                parameters.setPreviewSize(
+                    requestedPreviewSize!!.width, requestedPreviewSize!!.height
+                )
+            }
         }
 
         if (Build.DEVICE == "glass-1") {
@@ -337,8 +344,7 @@ class CameraManager(private val context: Context) {
             result = (cameraInfo!!.orientation - degrees + 360) % 360
         }
         Log.i(
-            TAG,
-            "Camera Display Orientation: $result"
+            TAG, "Camera Display Orientation: $result"
         )
         return result
     }
@@ -466,9 +472,7 @@ class CameraManager(private val context: Context) {
             val parameters = camera!!.parameters
             if (parameters != null) {
                 val flashMode = parameters.flashMode
-                return flashMode != null &&
-                        (Camera.Parameters.FLASH_MODE_ON == flashMode ||
-                                Camera.Parameters.FLASH_MODE_TORCH == flashMode)
+                return flashMode != null && (Camera.Parameters.FLASH_MODE_ON == flashMode || Camera.Parameters.FLASH_MODE_TORCH == flashMode)
             } else {
                 return false
             }

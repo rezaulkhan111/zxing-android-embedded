@@ -46,8 +46,7 @@ import java.io.IOException
  * - Displaying camera errors
  */
 class CaptureManager(
-    private val activity: Activity,
-    private val barcodeView: DecoratedBarcodeView
+    private val activity: Activity, private val barcodeView: DecoratedBarcodeView
 ) {
     private var orientationLock = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
     private var returnBarcodeImagePath = false
@@ -72,7 +71,7 @@ class CaptureManager(
             handler.post { returnResult(result!!) }
         }
 
-        override fun possibleResultPoints(resultPoints: List<ResultPoint?>?) {
+        override fun possibleResultPoints(resultPoints: List<ResultPoint>?) {
         }
     }
 
@@ -115,8 +114,7 @@ class CaptureManager(
             // (even one not allowed by the manifest). In this case we restore the orientation we were
             // previously locked to.
             this.orientationLock = savedInstanceState.getInt(
-                SAVED_ORIENTATION_LOCK,
-                ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                SAVED_ORIENTATION_LOCK, ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             )
         }
 
@@ -138,17 +136,14 @@ class CaptureManager(
             if (intent.hasExtra(Intents.Scan.SHOW_MISSING_CAMERA_PERMISSION_DIALOG)) {
                 setShowMissingCameraPermissionDialog(
                     intent.getBooleanExtra(
-                        Intents.Scan.SHOW_MISSING_CAMERA_PERMISSION_DIALOG,
-                        true
-                    ),
-                    intent.getStringExtra(Intents.Scan.MISSING_CAMERA_PERMISSION_DIALOG_MESSAGE)
+                        Intents.Scan.SHOW_MISSING_CAMERA_PERMISSION_DIALOG, true
+                    ), intent.getStringExtra(Intents.Scan.MISSING_CAMERA_PERMISSION_DIALOG_MESSAGE)
                 )
             }
 
             if (intent.hasExtra(Intents.Scan.TIMEOUT)) {
                 handler.postDelayed(
-                    { this.returnResultTimeout() },
-                    intent.getLongExtra(Intents.Scan.TIMEOUT, 0L)
+                    { this.returnResultTimeout() }, intent.getLongExtra(Intents.Scan.TIMEOUT, 0L)
                 )
             }
 
@@ -212,7 +207,7 @@ class CaptureManager(
     private var askedPermission = false
 
     init {
-        barcodeView.barcodeView.addStateListener(stateListener)
+        barcodeView.barcodeView?.addStateListener(stateListener)
 
         handler = Handler()
 
@@ -226,15 +221,15 @@ class CaptureManager(
 
     @TargetApi(23)
     private fun openCameraWithPermission() {
-        if (ContextCompat.checkSelfPermission(this.activity, Manifest.permission.CAMERA)
-            == PackageManager.PERMISSION_GRANTED
+        if (ContextCompat.checkSelfPermission(
+                this.activity,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
         ) {
             barcodeView.resume()
         } else if (!askedPermission) {
             ActivityCompat.requestPermissions(
-                this.activity,
-                arrayOf(Manifest.permission.CAMERA),
-                cameraPermissionReqCode
+                this.activity, arrayOf(Manifest.permission.CAMERA), cameraPermissionReqCode
             )
             askedPermission = true
         } // else wait for permission result
@@ -249,9 +244,7 @@ class CaptureManager(
      * or [android.content.pm.PackageManager.PERMISSION_DENIED]. Never null.
      */
     fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<String>, grantResults: IntArray
     ) {
         if (requestCode == cameraPermissionReqCode) {
             if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -312,8 +305,7 @@ class CaptureManager(
                 barcodeImagePath = bitmapFile.absolutePath
             } catch (e: IOException) {
                 Log.w(
-                    TAG,
-                    "Unable to create temporary file and store bitmap! $e"
+                    TAG, "Unable to create temporary file and store bitmap! $e"
                 )
             }
         }
@@ -325,7 +317,7 @@ class CaptureManager(
     }
 
     protected fun closeAndFinish() {
-        if (barcodeView.barcodeView.isCameraClosed) {
+        if (barcodeView.barcodeView != null && barcodeView.barcodeView!!.isCameraClosed) {
             finish()
         } else {
             finishWhenClosed = true

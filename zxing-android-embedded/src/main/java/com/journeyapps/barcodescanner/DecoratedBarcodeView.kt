@@ -198,10 +198,6 @@ open class DecoratedBarcodeView : FrameLayout {
         barcodeView!!.resume()
     }
 
-    fun getBarcodeView(): BarcodeView {
-        return findViewById(R.id.zxing_barcode_surface)
-    }
-
     /**
      * @see BarcodeView.decodeSingle
      */

@@ -46,7 +46,7 @@ object CameraConfigurationUtils {
     @JvmStatic
     fun setFocus(
         parameters: Camera.Parameters,
-        focusModeSetting: FocusMode,
+        focusModeSetting: FocusMode?,
         safeMode: Boolean
     ) {
         val supportedFocusModes = parameters.supportedFocusModes

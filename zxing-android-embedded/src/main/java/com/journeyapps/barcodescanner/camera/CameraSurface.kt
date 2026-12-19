@@ -16,12 +16,12 @@ class CameraSurface {
     var surfaceTexture: SurfaceTexture? = null
         private set
 
-    constructor(surfaceHolder: SurfaceHolder) {
+    constructor(surfaceHolder: SurfaceHolder?) {
         requireNotNull(surfaceHolder) { "surfaceHolder may not be null" }
         this.surfaceHolder = surfaceHolder
     }
 
-    constructor(surfaceTexture: SurfaceTexture) {
+    constructor(surfaceTexture: SurfaceTexture?) {
         requireNotNull(surfaceTexture) { "surfaceTexture may not be null" }
         this.surfaceTexture = surfaceTexture
     }

@@ -50,10 +50,9 @@ class ContinuousCaptureActivity : Activity() {
 
         setContentView(R.layout.continuous_scan)
 
-        barcodeView = findViewById<DecoratedBarcodeView>(R.id.barcode_scanner)
-        val formats: MutableCollection<BarcodeFormat?> =
-            Arrays.asList<BarcodeFormat?>(BarcodeFormat.QR_CODE, BarcodeFormat.CODE_39)
-        barcodeView!!.getBarcodeView().setDecoderFactory(DefaultDecoderFactory(formats))
+        barcodeView = findViewById(R.id.barcode_scanner)
+        val formats: Collection<BarcodeFormat> = listOf(BarcodeFormat.QR_CODE, BarcodeFormat.CODE_39)
+        barcodeView!!.barcodeView?.setDecoderFactory(DefaultDecoderFactory(formats))
         barcodeView!!.initializeFromIntent(getIntent())
         barcodeView!!.decodeContinuous(callback)
 

@@ -92,11 +92,11 @@ class CustomScannerActivity : Activity(), TorchListener {
     fun changeMaskColor(view: View?) {
         val rnd = Random()
         val color = Color.argb(100, rnd.nextInt(256), rnd.nextInt(256), rnd.nextInt(256))
-        viewfinderView!!.setMaskColor(color)
+        viewfinderView!!.maskColor = color
     }
 
     fun changeLaserVisibility(visible: Boolean) {
-        viewfinderView!!.setLaserVisibility(visible)
+        viewfinderView!!.laserVisibility = visible
     }
 
     override fun onTorchOn() {
